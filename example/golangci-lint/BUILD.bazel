@@ -1,0 +1,72 @@
+load("@//rules/golangci-lint:defs.bzl", "golangci_lint")
+
+# Example source files
+filegroup(
+    name = "go_sources",
+    srcs = glob(["*.go"]),
+)
+
+# Basic golangci-lint check
+golangci_lint(
+    name = "lint",
+    srcs = [":go_sources"],
+    timeout = "5m",
+)
+
+# Verbose golangci-lint check
+golangci_lint(
+    name = "lint_verbose",
+    srcs = [":go_sources"],
+    verbose = True,
+    timeout = "5m",
+)
+
+# golangci-lint with fix enabled
+golangci_lint(
+    name = "lint_fix",
+    srcs = [":go_sources"],
+    fix = True,
+    timeout = "5m",
+)
+
+# golangci-lint with specific linters enabled
+golangci_lint(
+    name = "lint_specific",
+    srcs = [":go_sources"],
+    enable = [
+        "gofmt",
+        "goimports",
+        "govet",
+        "ineffassign",
+        "misspell",
+    ],
+    timeout = "5m",
+)
+
+# golangci-lint with some linters disabled
+golangci_lint(
+    name = "lint_disable_some",
+    srcs = [":go_sources"],
+    disable = [
+        "typecheck",
+        "unused",
+    ],
+    timeout = "5m",
+)
+
+# golangci-lint with custom config file
+golangci_lint(
+    name = "lint_with_config",
+    srcs = [":go_sources"],
+    config = ":.golangci.yml",
+    timeout = "10m",
+)
+
+# golangci-lint for specific paths
+golangci_lint(
+    name = "lint_paths",
+    paths = [
+        "./...",
+    ],
+    timeout = "5m",
+)

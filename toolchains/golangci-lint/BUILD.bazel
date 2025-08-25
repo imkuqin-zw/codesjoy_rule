@@ -1,0 +1,7 @@
+# Toolchain definitions for golangci-lint
+
+# Define the toolchain type
+toolchain_type(
+    name = "golangci_lint_toolchain_type",
+    visibility = ["//visibility:public"],
+)
