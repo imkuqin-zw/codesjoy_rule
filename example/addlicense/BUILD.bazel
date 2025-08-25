@@ -1,0 +1,80 @@
+load("@//rules/addlicense:defs.bzl", "addlicense_check", "addlicense_fix")
+
+# Example source files
+filegroup(
+    name = "go_sources",
+    srcs = glob(["*.go"]),
+)
+
+filegroup(
+    name = "python_sources", 
+    srcs = glob(["*.py"]),
+)
+
+# Check license headers
+addlicense_check(
+    name = "check_go_license",
+    srcs = [":go_sources"],
+    ignore_patterns = [
+        "*_test.go",
+        "vendor/**",
+    ],
+)
+
+addlicense_check(
+    name = "check_python_license",
+    srcs = [":python_sources"],
+    ignore_patterns = [
+        "*_test.py",
+        "__pycache__/**",
+    ],
+)
+
+# Fix license headers
+addlicense_fix(
+    name = "fix_go_license",
+    srcs = [":go_sources"],
+    ignore_patterns = [
+        "*_test.go",
+        "vendor/**",
+    ],
+)
+
+addlicense_fix(
+    name = "fix_python_license",
+    srcs = [":python_sources"],
+    ignore_patterns = [
+        "*_test.py",
+        "__pycache__/**",
+    ],
+)
+
+# Check all sources
+addlicense_check(
+    name = "check_all_licenses",
+    srcs = [
+        ":go_sources",
+        ":python_sources",
+    ],
+    ignore_patterns = [
+        "*_test.*",
+        "vendor/**",
+        "__pycache__/**",
+    ],
+)
+
+# fix all sources
+addlicense_fix(
+    name = "fix_all_licenses",
+    srcs = [
+        ":go_sources",
+        ":python_sources",
+    ],
+    ignore_patterns = [
+        "*_test.*",
+        "vendor/**",
+        "__pycache__/**",
+    ],
+    owner = "CodesJoy",
+    visibility = ["//visibility:public"],
+)

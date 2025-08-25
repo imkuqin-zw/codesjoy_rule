@@ -1,0 +1,23 @@
+"""
+This module provides Bazel rules and toolchains for codsjoy project.
+It includes Go rules setup and custom toolchains like addlicense.
+"""
+
+# Module definition
+module(
+    name = "com_codsjoy_rules",
+    version = "1.0.0",
+    compatibility_level = 1,
+)
+
+# Go rules
+bazel_dep(name = "rules_go", version = "0.39.1")
+bazel_dep(name = "gazelle", version = "0.30.0")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.7.1")
+
+addlicense = use_extension("@com_codsjoy_rules//rules/addlicense:extensions.bzl", "addlicense")
+addlicense.toolchain(version = "v1.2.0")
+use_repo(addlicense, "addlicense_darwin_amd64", "addlicense_darwin_arm64", "addlicense_linux_amd64", "addlicense_linux_arm64", "addlicense_toolchains", "addlicense_windows_amd64")
+
+register_toolchains("@addlicense_toolchains//:all")

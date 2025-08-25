@@ -1,0 +1,7 @@
+# Toolchain definitions for addlicense
+
+# Define the toolchain type
+toolchain_type(
+    name = "addlicense_toolchain_type",
+    visibility = ["//visibility:public"],
+)
